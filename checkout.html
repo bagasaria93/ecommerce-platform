@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Belanja Elektronik</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/customer.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            deep: '#c2410c',
+                            medium: '#ea580c',
+                            light: '#f97316'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        roboto: ['Roboto', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-sans bg-gray-50">
+    <header class="bg-white shadow-md">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <a href="index.html" class="flex items-center space-x-3">
+                    <div class="w-12 h-12 bg-primary-medium rounded-lg flex items-center justify-center text-white font-bold text-xl">BE</div>
+                    <div>
+                        <div class="font-bold text-xl text-gray-800">Belanja Elektronik</div>
+                        <div class="text-xs text-gray-500">Secure Checkout</div>
+                    </div>
+                </a>
+                <div class="text-sm text-gray-600">
+                    Need help? <a href="#" class="text-primary-medium hover:underline">Contact us</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container mx-auto px-4 py-8">
+        <div class="max-w-6xl mx-auto">
+            <div class="mb-8">
+                <div class="flex items-center justify-center">
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 bg-primary-medium text-white rounded-full flex items-center justify-center font-semibold">1</div>
+                        <div class="w-24 h-1 bg-primary-medium"></div>
+                    </div>
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 bg-gray-300 text-white rounded-full flex items-center justify-center font-semibold">2</div>
+                        <div class="w-24 h-1 bg-gray-300"></div>
+                    </div>
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 bg-gray-300 text-white rounded-full flex items-center justify-center font-semibold">3</div>
+                    </div>
+                </div>
+                <div class="flex justify-center mt-2">
+                    <div class="w-32 text-center text-sm font-semibold text-primary-medium">Shipping</div>
+                    <div class="w-32 text-center text-sm text-gray-500">Payment</div>
+                    <div class="w-32 text-center text-sm text-gray-500">Confirmation</div>
+                </div>
+            </div>
+
+            <form id="checkoutForm" class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <div class="lg:col-span-2 space-y-6">
+                    <div class="bg-white rounded-2xl shadow-lg p-6">
+                        <h2 class="text-xl font-bold mb-6">Customer Information</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-semibold mb-2">Full Name *</label>
+                                <input type="text" id="fullName" required class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:border-primary-medium">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold mb-2">Email *</label>
+                                <input type="email" id="email" required class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:border-primary-medium">
+                            </div>
+                            <div class="md:col-span-2">
+                                <label class="block text-sm font-semibold mb-2">Phone Number *</label>
+                                <input type="tel" id="phone" required class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:border-primary-medium" placeholder="+62">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl shadow-lg p-6">
+                        <h2 class="text-xl font-bold mb-6">Shipping Address</h2>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-semibold mb-2">Address Line 1 *</label>
+                                <input type="text" id="address1" required class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:border-primary-medium">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold mb-2">Address Line 2</label>
+                                <input type="text" id="address2" class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:border-primary-medium">
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                <div>
+                                    <label class="block text-sm font-semibold mb-2">City *</label>
+                                    <input type="text" id="city" required class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:border-primary-medium">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold mb-2">Province *</label>
+                                    <input type="text" id="province" required class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:border-primary-medium">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold mb-2">Postal Code *</label>
+                                    <input type="text" id="postalCode" required class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:border-primary-medium">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl shadow-lg p-6">
+                        <h2 class="text-xl font-bold mb-6">Payment Method</h2>
+                        <div class="space-y-4">
+                            <label class="flex items-center p-4 border-2 rounded-lg cursor-pointer hover:border-primary-medium transition">
+                                <input type="radio" name="paymentMethod" value="Bank Transfer - BCA" required class="w-5 h-5 text-primary-medium">
+                                <div class="ml-4">
+                                    <div class="font-semibold">Bank Transfer - BCA</div>
+                                    <div class="text-sm text-gray-600">Transfer ke rekening BCA</div>
+                                </div>
+                            </label>
+                            <label class="flex items-center p-4 border-2 rounded-lg cursor-pointer hover:border-primary-medium transition">
+                                <input type="radio" name="paymentMethod" value="Bank Transfer - Mandiri" class="w-5 h-5 text-primary-medium">
+                                <div class="ml-4">
+                                    <div class="font-semibold">Bank Transfer - Mandiri</div>
+                                    <div class="text-sm text-gray-600">Transfer ke rekening Mandiri</div>
+                                </div>
+                            </label>
+                            <label class="flex items-center p-4 border-2 rounded-lg cursor-pointer hover:border-primary-medium transition">
+                                <input type="radio" name="paymentMethod" value="E-Wallet - GoPay" class="w-5 h-5 text-primary-medium">
+                                <div class="ml-4">
+                                    <div class="font-semibold">E-Wallet - GoPay</div>
+                                    <div class="text-sm text-gray-600">Bayar menggunakan GoPay</div>
+                                </div>
+                            </label>
+                            <label class="flex items-center p-4 border-2 rounded-lg cursor-pointer hover:border-primary-medium transition">
+                                <input type="radio" name="paymentMethod" value="COD" class="w-5 h-5 text-primary-medium">
+                                <div class="ml-4">
+                                    <div class="font-semibold">Cash on Delivery (COD)</div>
+                                    <div class="text-sm text-gray-600">Bayar saat barang diterima</div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-1">
+                    <div class="bg-white rounded-2xl shadow-lg p-6 sticky top-8">
+                        <h2 class="text-xl font-bold mb-6">Order Summary</h2>
+                        
+                        <div id="orderItems" class="space-y-4 mb-6 max-h-64 overflow-y-auto">
+                        </div>
+
+                        <div class="border-t pt-4 space-y-3 mb-6">
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Subtotal</span>
+                                <span class="font-semibold" id="checkoutSubtotal">Rp 0</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Shipping</span>
+                                <span class="font-semibold text-green-600" id="checkoutShipping">Free</span>
+                            </div>
+                            <div class="border-t pt-3">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-lg font-bold">Total</span>
+                                    <span class="text-2xl font-bold text-primary-medium" id="checkoutTotal">Rp 0</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="w-full bg-primary-medium text-white px-6 py-4 rounded-full hover:bg-primary-deep transition font-semibold text-lg">
+                            Place Order
+                        </button>
+                        
+                        <div class="mt-4 text-center text-sm text-gray-600">
+                            <svg class="w-5 h-5 inline mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                            </svg>
+                            Secure checkout
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="confirmationModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-8 text-center">
+            <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <svg class="w-10 h-10 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+            </div>
+            <h2 class="text-2xl font-bold mb-4">Order Placed Successfully!</h2>
+            <p class="text-gray-600 mb-2">Your order number is:</p>
+            <p class="text-2xl font-bold text-primary-medium mb-6" id="orderNumber"></p>
+            <div id="paymentInstructions" class="bg-orange-50 rounded-lg p-4 mb-6 text-left text-sm">
+            </div>
+            <div class="flex gap-4">
+                <a href="track-order.html" class="flex-1 bg-primary-medium text-white px-6 py-3 rounded-full hover:bg-primary-deep transition font-semibold">
+                    Track Order
+                </a>
+                <a href="index.html" class="flex-1 border-2 border-primary-medium text-primary-medium px-6 py-3 rounded-full hover:bg-primary-medium hover:text-white transition font-semibold">
+                    Continue Shopping
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script src="data/initial-data.js"></script>
+    <script src="assets/js/storage.js"></script>
+    <script src="assets/js/utils.js"></script>
+    <script src="assets/js/cart.js"></script>
+    <script src="assets/js/checkout.js"></script>
+</body>
+</html>

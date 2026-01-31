@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belanja Elektronik - Your Trusted Electronics Partner</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/customer.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            deep: '#c2410c',
+                            medium: '#ea580c',
+                            light: '#f97316'
+                        },
+                        slate: {
+                            dark: '#1e293b',
+                            medium: '#475569',
+                            light: '#94a3b8'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        roboto: ['Roboto', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-sans bg-gray-50">
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="bg-primary-deep text-white py-2">
+            <div class="container mx-auto px-4">
+                <div class="flex justify-between items-center text-sm">
+                    <div class="flex items-center space-x-4">
+                        <span>📞 +62 21 5555 8888</span>
+                        <span>📧 info@belanjaelektronik.com</span>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <a href="https://bagasaria93.github.io" class="hover:text-orange-200 transition">← Back to Portfolio</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <a href="index.html" class="flex items-center space-x-3">
+                    <div class="w-12 h-12 bg-primary-medium rounded-lg flex items-center justify-center text-white font-bold text-xl">BE</div>
+                    <div>
+                        <div class="font-bold text-xl text-gray-800">Belanja Elektronik</div>
+                        <div class="text-xs text-gray-500">Your Trusted Electronics Partner</div>
+                    </div>
+                </a>
+                
+                <div class="hidden md:flex flex-1 mx-8">
+                    <div class="w-full max-w-2xl mx-auto">
+                        <div class="relative">
+                            <input type="text" id="searchInput" placeholder="Cari produk elektronik..." class="w-full px-6 py-3 border-2 border-gray-200 rounded-full focus:border-primary-medium focus:outline-none">
+                            <button class="absolute right-2 top-1/2 -translate-y-1/2 bg-primary-medium text-white px-6 py-2 rounded-full hover:bg-primary-deep transition">
+                                Cari
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex items-center space-x-6">
+                    <a href="cart.html" class="relative">
+                        <svg class="w-8 h-8 text-gray-700 hover:text-primary-medium transition" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                        </svg>
+                        <span id="cartBadge" class="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">0</span>
+                    </a>
+                    <button class="hidden md:block bg-primary-medium text-white px-6 py-2 rounded-full hover:bg-primary-deep transition">
+                        Login
+                    </button>
+                    <button id="mobileMenuBtn" class="md:hidden">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            
+            <nav class="hidden md:flex items-center space-x-8 mt-4 border-t pt-4">
+                <a href="index.html" class="text-primary-medium font-semibold">Home</a>
+                <a href="products.html" class="text-gray-700 hover:text-primary-medium transition">Products</a>
+                <div class="relative group">
+                    <button class="text-gray-700 hover:text-primary-medium transition flex items-center">
+                        Categories
+                        <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </button>
+                    <div class="absolute top-full left-0 mt-2 w-48 bg-white shadow-lg rounded-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all">
+                        <a href="products.html?category=smartphone" class="block px-4 py-2 hover:bg-gray-50">Smartphone</a>
+                        <a href="products.html?category=laptop" class="block px-4 py-2 hover:bg-gray-50">Laptop & Komputer</a>
+                        <a href="products.html?category=audio" class="block px-4 py-2 hover:bg-gray-50">Audio & Speaker</a>
+                        <a href="products.html?category=aksesoris" class="block px-4 py-2 hover:bg-gray-50">Aksesoris Komputer</a>
+                    </div>
+                </div>
+                <a href="track-order.html" class="text-gray-700 hover:text-primary-medium transition">Track Order</a>
+            </nav>
+        </div>
+        
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t">
+            <nav class="container mx-auto px-4 py-4 space-y-2">
+                <a href="index.html" class="block py-2 text-primary-medium font-semibold">Home</a>
+                <a href="products.html" class="block py-2 text-gray-700">Products</a>
+                <a href="products.html?category=smartphone" class="block py-2 text-gray-700 pl-4">- Smartphone</a>
+                <a href="products.html?category=laptop" class="block py-2 text-gray-700 pl-4">- Laptop & Komputer</a>
+                <a href="products.html?category=audio" class="block py-2 text-gray-700 pl-4">- Audio & Speaker</a>
+                <a href="products.html?category=aksesoris" class="block py-2 text-gray-700 pl-4">- Aksesoris Komputer</a>
+                <a href="track-order.html" class="block py-2 text-gray-700">Track Order</a>
+                <button class="w-full bg-primary-medium text-white px-6 py-2 rounded-full mt-4">Login</button>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero-banner">
+        <div class="swiper heroSwiper">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide">
+                    <div class="relative h-96 bg-gradient-to-r from-primary-deep to-primary-light flex items-center" style="background-image: url('data:image/jpeg;base64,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'); background-size: cover; background-position: center;">
+                        <div class="container mx-auto px-4">
+                            <div class="max-w-xl text-white">
+                                <h1 class="text-5xl font-bold mb-4">New Arrivals</h1>
+                                <p class="text-xl mb-6">Latest Smartphones with Amazing Features</p>
+                                <a href="products.html?category=smartphone" class="inline-block bg-white text-primary-medium px-8 py-3 rounded-full font-semibold hover:bg-gray-100 transition">Shop Now</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-slide">
+                    <div class="relative h-96 bg-gradient-to-r from-blue-600 to-blue-400 flex items-center" style="background-image: url('data:image/jpeg;base64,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'); background-size: cover; background-position: center;">
+                        <div class="container mx-auto px-4">
+                            <div class="max-w-xl text-white">
+                                <h1 class="text-5xl font-bold mb-4">Laptop Sale</h1>
+                                <p class="text-xl mb-6">Up to 20% Off on Selected Laptops</p>
+                                <a href="products.html?category=laptop" class="inline-block bg-white text-blue-600 px-8 py-3 rounded-full font-semibold hover:bg-gray-100 transition">Shop Now</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-slide">
+                    <div class="relative h-96 bg-gradient-to-r from-primary-deep to-primary-light flex items-center" style="background-image: url('data:image/jpeg;base64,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'); background-size: cover; background-position: center;">
+
+                        <div class="container mx-auto px-4">
+                            <div class="max-w-xl text-white">
+                                <h1 class="text-5xl font-bold mb-4">Free Shipping</h1>
+                                <p class="text-xl mb-6">For Orders Above Rp 1.000.000</p>
+                                <a href="products.html" class="inline-block bg-white text-green-600 px-8 py-3 rounded-full font-semibold hover:bg-gray-100 transition">Shop Now</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="swiper-pagination"></div>
+            <div class="swiper-button-next"></div>
+            <div class="swiper-button-prev"></div>
+        </div>
+    </section>
+
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-gray-800">Shop by Category</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <a href="products.html?category=smartphone" class="group">
+                    <div class="bg-orange-50 rounded-2xl p-8 text-center hover:shadow-xl transition transform hover:-translate-y-2">
+                        <div class="w-20 h-20 mx-auto mb-4 bg-primary-medium rounded-full flex items-center justify-center text-white text-3xl">📱</div>
+                        <h3 class="font-semibold text-lg mb-2 group-hover:text-primary-medium transition">Smartphone</h3>
+                        <p class="text-gray-500 text-sm" id="categoryCount1">6 products</p>
+                    </div>
+                </a>
+                <a href="products.html?category=laptop" class="group">
+                    <div class="bg-orange-50 rounded-2xl p-8 text-center hover:shadow-xl transition transform hover:-translate-y-2">
+                        <div class="w-20 h-20 mx-auto mb-4 bg-primary-medium rounded-full flex items-center justify-center text-white text-3xl">💻</div>
+                        <h3 class="font-semibold text-lg mb-2 group-hover:text-primary-medium transition">Laptop</h3>
+                        <p class="text-gray-500 text-sm" id="categoryCount2">6 products</p>
+                    </div>
+                </a>
+                <a href="products.html?category=audio" class="group">
+                    <div class="bg-orange-50 rounded-2xl p-8 text-center hover:shadow-xl transition transform hover:-translate-y-2">
+                        <div class="w-20 h-20 mx-auto mb-4 bg-primary-medium rounded-full flex items-center justify-center text-white text-3xl">🎧</div>
+                        <h3 class="font-semibold text-lg mb-2 group-hover:text-primary-medium transition">Audio</h3>
+                        <p class="text-gray-500 text-sm" id="categoryCount3">2 products</p>
+                    </div>
+                </a>
+                <a href="products.html?category=aksesoris" class="group">
+                    <div class="bg-orange-50 rounded-2xl p-8 text-center hover:shadow-xl transition transform hover:-translate-y-2">
+                        <div class="w-20 h-20 mx-auto mb-4 bg-primary-medium rounded-full flex items-center justify-center text-white text-3xl">🖱️</div>
+                        <h3 class="font-semibold text-lg mb-2 group-hover:text-primary-medium transition">Accessories</h3>
+                        <p class="text-gray-500 text-sm" id="categoryCount4">6 products</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 bg-orange-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-gray-800">Featured Products</h2>
+            <div class="swiper featuredSwiper">
+                <div class="swiper-wrapper" id="featuredProducts">
+                </div>
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-gray-800">Best Selling Products</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="bestSellers">
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 bg-orange-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-gray-800">Why Shop With Us</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="text-center">
+                    <div class="w-20 h-20 mx-auto mb-4 bg-primary-medium rounded-full flex items-center justify-center text-white text-4xl">🚚</div>
+                    <h3 class="font-semibold text-xl mb-2">Free Shipping</h3>
+                    <p class="text-gray-600">Free delivery for orders above Rp 1.000.000</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-20 h-20 mx-auto mb-4 bg-primary-medium rounded-full flex items-center justify-center text-white text-4xl">🔄</div>
+                    <h3 class="font-semibold text-xl mb-2">7-Day Returns</h3>
+                    <p class="text-gray-600">Easy returns within 7 days of purchase</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-20 h-20 mx-auto mb-4 bg-primary-medium rounded-full flex items-center justify-center text-white text-4xl">🔒</div>
+                    <h3 class="font-semibold text-xl mb-2">Secure Payment</h3>
+                    <p class="text-gray-600">Multiple payment options with secure checkout</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 bg-primary-medium text-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-2xl mx-auto text-center">
+                <h2 class="text-3xl font-bold mb-4">Subscribe for Exclusive Deals</h2>
+                <p class="mb-8">Get the latest updates on new products and special offers</p>
+                <form id="newsletterForm" class="flex gap-4 max-w-md mx-auto">
+                    <input type="email" placeholder="Enter your email" class="flex-1 px-6 py-3 rounded-full focus:outline-none text-gray-800" required>
+                    <button type="submit" class="bg-white text-primary-medium px-8 py-3 rounded-full font-semibold hover:bg-gray-100 transition">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-12 h-12 bg-primary-medium rounded-lg flex items-center justify-center text-white font-bold text-xl">BE</div>
+                        <div class="font-bold text-xl">Belanja Elektronik</div>
+                    </div>
+                    <p class="text-gray-400 mb-4">Your trusted partner for quality electronics and accessories.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-primary-medium transition">📘</a>
+                        <a href="#" class="text-gray-400 hover:text-primary-medium transition">📷</a>
+                        <a href="#" class="text-gray-400 hover:text-primary-medium transition">🐦</a>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="font-semibold text-lg mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-400 hover:text-primary-medium transition">Home</a></li>
+                        <li><a href="products.html" class="text-gray-400 hover:text-primary-medium transition">Products</a></li>
+                        <li><a href="cart.html" class="text-gray-400 hover:text-primary-medium transition">Shopping Cart</a></li>
+                        <li><a href="track-order.html" class="text-gray-400 hover:text-primary-medium transition">Track Order</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-semibold text-lg mb-4">Categories</h3>
+                    <ul class="space-y-2">
+                        <li><a href="products.html?category=smartphone" class="text-gray-400 hover:text-primary-medium transition">Smartphone</a></li>
+                        <li><a href="products.html?category=laptop" class="text-gray-400 hover:text-primary-medium transition">Laptop & Komputer</a></li>
+                        <li><a href="products.html?category=audio" class="text-gray-400 hover:text-primary-medium transition">Audio & Speaker</a></li>
+                        <li><a href="products.html?category=aksesoris" class="text-gray-400 hover:text-primary-medium transition">Aksesoris</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-semibold text-lg mb-4">Contact Us</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li>📍 Jl. Elektronik Plaza No. 789</li>
+                        <li>Jakarta Pusat 10110</li>
+                        <li>📞 +62 21 5555 8888</li>
+                        <li>💬 +62 811 5555 8888</li>
+                        <li>📧 info@belanjaelektronik.com</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <div class="text-gray-400 text-sm mb-4 md:mb-0">
+                        © 2025 Belanja Elektronik. All rights reserved. | 
+                        <a href="https://bagasaria93.github.io" class="text-primary-medium hover:text-primary-light transition">Portfolio by Bagas Aria Sativa</a>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <span class="text-gray-400">We Accept:</span>
+                        <div class="flex items-center space-x-3">
+                            <div class="flex items-center space-x-1">
+                                <span class="text-xl">💳</span>
+                                <span class="text-sm text-gray-300">Credit Card</span>
+                            </div>
+                            <div class="flex items-center space-x-1">
+                                <span class="text-xl">🏦</span>
+                                <span class="text-sm text-gray-300">Bank Transfer</span>
+                            </div>
+                            <div class="flex items-center space-x-1">
+                                <span class="text-xl">📱</span>
+                                <span class="text-sm text-gray-300">E-Wallet</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="data/initial-data.js"></script>
+    <script src="assets/js/storage.js"></script>
+    <script src="assets/js/utils.js"></script>
+    <script src="assets/js/cart.js"></script>
+    <script>
+        const heroSwiper = new Swiper('.heroSwiper', {
+            loop: true,
+            autoplay: {
+                delay: 5000,
+            },
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true,
+            },
+            navigation: {
+                nextEl: '.swiper-button-next',
+                prevEl: '.swiper-button-prev',
+            },
+        });
+
+        const featuredSwiper = new Swiper('.featuredSwiper', {
+            slidesPerView: 1,
+            spaceBetween: 20,
+            navigation: {
+                nextEl: '.swiper-button-next',
+                prevEl: '.swiper-button-prev',
+            },
+            breakpoints: {
+                640: {
+                    slidesPerView: 2,
+                },
+                768: {
+                    slidesPerView: 3,
+                },
+                1024: {
+                    slidesPerView: 4,
+                },
+            },
+        });
+
+        document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        });
+
+        document.getElementById('newsletterForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            showNotification('Thank you for subscribing!', 'success');
+            e.target.reset();
+        });
+
+        function loadFeaturedProducts() {
+            const products = StorageManager.getProducts();
+            const featured = products.slice(0, 8);
+            const container = document.getElementById('featuredProducts');
+            
+            container.innerHTML = featured.map(product => createProductCard(product)).join('');
+        }
+
+        function loadBestSellers() {
+            const products = StorageManager.getProducts();
+            const bestSellers = products.slice(8, 16);
+            const container = document.getElementById('bestSellers');
+            
+            container.innerHTML = bestSellers.map(product => createProductCard(product)).join('');
+        }
+
+        function createProductCard(product) {
+            return `
+                <div class="swiper-slide">
+                    <div class="bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-xl transition group">
+                        <div class="relative overflow-hidden">
+                            <img src="${product.image}" alt="${product.name}" class="w-full h-64 object-cover group-hover:scale-110 transition duration-300">
+                            ${product.stock < 10 ? '<span class="absolute top-4 left-4 bg-red-500 text-white px-3 py-1 rounded-full text-xs font-semibold">Limited</span>' : '<span class="absolute top-4 left-4 bg-green-500 text-white px-3 py-1 rounded-full text-xs font-semibold">In Stock</span>'}
+                        </div>
+                        <div class="p-4">
+                            <h3 class="font-semibold text-lg mb-2 line-clamp-2">${product.name}</h3>
+                            <div class="flex items-center mb-2">
+                                <div class="flex text-yellow-400">
+                                    ${'★'.repeat(Math.floor(product.rating))}${'☆'.repeat(5 - Math.floor(product.rating))}
+                                </div>
+                                <span class="text-gray-500 text-sm ml-2">(${product.reviews})</span>
+                            </div>
+                            <div class="text-2xl font-bold text-primary-medium mb-4">${formatRupiah(product.price)}</div>
+                            <div class="flex gap-2">
+                                <button onclick="addToCart(${product.id})" class="flex-1 bg-primary-medium text-white px-4 py-2 rounded-full hover:bg-primary-deep transition font-semibold">
+                                    Add to Cart
+                                </button>
+                                <a href="product-detail.html?id=${product.id}" class="px-4 py-2 border-2 border-primary-medium text-primary-medium rounded-full hover:bg-primary-medium hover:text-white transition">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function addToCart(productId) {
+            CartManager.addItem(productId, 1);
+            showNotification('Product added to cart!', 'success');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            StorageManager.initialize();
+            loadFeaturedProducts();
+            loadBestSellers();
+            updateCartBadge();
+        });
+    </script>
+</body>
+</html>

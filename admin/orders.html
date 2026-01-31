@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orders Management - Admin Panel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/admin.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            deep: '#c2410c',
+                            medium: '#ea580c',
+                            light: '#f97316'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        roboto: ['Roboto', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-sans bg-gray-50">
+    <div class="flex h-screen overflow-hidden">
+        <aside class="w-64 bg-gray-900 text-white flex-shrink-0">
+            <div class="p-6 border-b border-gray-800">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-primary-medium rounded-lg flex items-center justify-center font-bold">BE</div>
+                    <div>
+                        <div class="font-bold">Admin Panel</div>
+                        <div class="text-xs text-gray-400">Belanja Elektronik</div>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="p-4 flex-1">
+                <a href="dashboard.html" class="flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-300 hover:bg-gray-800 mb-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+                    </svg>
+                    <span>Dashboard</span>
+                </a>
+                <a href="products.html" class="flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-300 hover:bg-gray-800 mb-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+                    </svg>
+                    <span>Products</span>
+                </a>
+                <a href="orders.html" class="flex items-center space-x-3 px-4 py-3 rounded-lg bg-primary-medium text-white mb-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+                    </svg>
+                    <span class="font-semibold">Orders</span>
+                </a>
+                <a href="categories.html" class="flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-300 hover:bg-gray-800 mb-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path>
+                    </svg>
+                    <span>Categories</span>
+                </a>
+            </nav>
+
+            <div class="p-4 border-t border-gray-800">
+                <a href="../index.html" class="flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-300 hover:bg-gray-800">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                    </svg>
+                    <span>Back to Store</span>
+                </a>
+            </div>
+        </aside>
+
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <header class="bg-white shadow-sm z-10">
+                <div class="flex items-center justify-between px-8 py-4">
+                    <h1 class="text-2xl font-bold text-gray-800">Orders Management</h1>
+                    <div class="flex items-center space-x-4">
+                        <div class="text-right">
+                            <div class="font-semibold" id="adminName">Budi Santoso</div>
+                            <div class="text-sm text-gray-600">Administrator</div>
+                        </div>
+                        <button onclick="AdminAuth.logout()" class="bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-600 transition">
+                            Logout
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <main class="flex-1 overflow-y-auto p-8">
+                <div class="bg-white rounded-2xl shadow-md p-6 mb-6">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                        <div class="flex gap-2">
+                            <button onclick="filterByStatus('')" class="status-filter px-4 py-2 rounded-lg font-semibold bg-primary-medium text-white" data-status="">
+                                All
+                            </button>
+                            <button onclick="filterByStatus('pending')" class="status-filter px-4 py-2 rounded-lg font-semibold bg-gray-200 text-gray-700 hover:bg-gray-300" data-status="pending">
+                                Pending
+                            </button>
+                            <button onclick="filterByStatus('processing')" class="status-filter px-4 py-2 rounded-lg font-semibold bg-gray-200 text-gray-700 hover:bg-gray-300" data-status="processing">
+                                Processing
+                            </button>
+                            <button onclick="filterByStatus('shipped')" class="status-filter px-4 py-2 rounded-lg font-semibold bg-gray-200 text-gray-700 hover:bg-gray-300" data-status="shipped">
+                                Shipped
+                            </button>
+                            <button onclick="filterByStatus('delivered')" class="status-filter px-4 py-2 rounded-lg font-semibold bg-gray-200 text-gray-700 hover:bg-gray-300" data-status="delivered">
+                                Delivered
+                            </button>
+                        </div>
+                        <input type="text" id="searchOrders" placeholder="Search order number..." class="border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:border-primary-medium">
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-md overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead class="bg-gray-50 border-b">
+                                <tr>
+                                    <th class="text-left px-6 py-4 text-sm font-semibold text-gray-600">Order #</th>
+                                    <th class="text-left px-6 py-4 text-sm font-semibold text-gray-600">Customer</th>
+                                    <th class="text-left px-6 py-4 text-sm font-semibold text-gray-600">Contact</th>
+                                    <th class="text-left px-6 py-4 text-sm font-semibold text-gray-600">Total</th>
+                                    <th class="text-left px-6 py-4 text-sm font-semibold text-gray-600">Payment</th>
+                                    <th class="text-left px-6 py-4 text-sm font-semibold text-gray-600">Status</th>
+                                    <th class="text-left px-6 py-4 text-sm font-semibold text-gray-600">Date</th>
+                                    <th class="text-center px-6 py-4 text-sm font-semibold text-gray-600">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ordersTableBody">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <div id="orderModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="p-6 border-b">
+                <div class="flex justify-between items-center">
+                    <h2 class="text-2xl font-bold">Order Details</h2>
+                    <button onclick="closeOrderModal()" class="text-gray-500 hover:text-gray-700">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <div class="p-6" id="orderModalContent">
+            </div>
+        </div>
+    </div>
+
+    <script src="../data/initial-data.js"></script>
+    <script src="../assets/js/storage.js"></script>
+    <script src="../assets/js/utils.js"></script>
+    <script src="../assets/js/admin-auth.js"></script>
+    <script src="../assets/js/admin-orders.js"></script>
+</body>
+</html>

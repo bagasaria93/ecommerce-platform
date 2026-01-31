@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Detail - Belanja Elektronik</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/customer.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            deep: '#c2410c',
+                            medium: '#ea580c',
+                            light: '#f97316'
+                        },
+                        slate: {
+                            dark: '#1e293b',
+                            medium: '#475569',
+                            light: '#94a3b8'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        roboto: ['Roboto', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-sans bg-gray-50">
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="bg-primary-deep text-white py-2">
+            <div class="container mx-auto px-4">
+                <div class="flex justify-between items-center text-sm">
+                    <div class="flex items-center space-x-4">
+                        <span>📞 +62 21 5555 8888</span>
+                        <span>📧 info@belanjaelektronik.com</span>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <a href="https://bagasaria93.github.io" class="hover:text-orange-200 transition">← Back to Portfolio</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <a href="index.html" class="flex items-center space-x-3">
+                    <div class="w-12 h-12 bg-primary-medium rounded-lg flex items-center justify-center text-white font-bold text-xl">BE</div>
+                    <div>
+                        <div class="font-bold text-xl text-gray-800">Belanja Elektronik</div>
+                        <div class="text-xs text-gray-500">Your Trusted Electronics Partner</div>
+                    </div>
+                </a>
+                
+                <div class="hidden md:flex flex-1 mx-8">
+                    <div class="w-full max-w-2xl mx-auto">
+                        <div class="relative">
+                            <input type="text" id="searchInput" placeholder="Cari produk elektronik..." class="w-full px-6 py-3 border-2 border-gray-200 rounded-full focus:border-primary-medium focus:outline-none">
+                            <button class="absolute right-2 top-1/2 -translate-y-1/2 bg-primary-medium text-white px-6 py-2 rounded-full hover:bg-primary-deep transition">
+                                Cari
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex items-center space-x-6">
+                    <a href="cart.html" class="relative">
+                        <svg class="w-8 h-8 text-gray-700 hover:text-primary-medium transition" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                        </svg>
+                        <span id="cartBadge" class="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">0</span>
+                    </a>
+                    <button class="hidden md:block bg-primary-medium text-white px-6 py-2 rounded-full hover:bg-primary-deep transition">
+                        Login
+                    </button>
+                </div>
+            </div>
+            
+            <nav class="hidden md:flex items-center space-x-8 mt-4 border-t pt-4">
+                <a href="index.html" class="text-gray-700 hover:text-primary-medium transition">Home</a>
+                <a href="products.html" class="text-gray-700 hover:text-primary-medium transition">Products</a>
+                <a href="track-order.html" class="text-gray-700 hover:text-primary-medium transition">Track Order</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container mx-auto px-4 py-8">
+        <nav class="text-sm text-gray-600 mb-8">
+            <a href="index.html" class="hover:text-primary-medium">Home</a>
+            <span class="mx-2">/</span>
+            <a href="products.html" class="hover:text-primary-medium">Products</a>
+            <span class="mx-2">/</span>
+            <span id="breadcrumbCategory"></span>
+            <span class="mx-2">/</span>
+            <span id="breadcrumbProduct" class="text-gray-800 font-semibold"></span>
+        </nav>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-16">
+            <div>
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden mb-4">
+                    <img id="mainImage" src="" alt="" class="w-full h-96 object-cover">
+                </div>
+                <div class="grid grid-cols-5 gap-2" id="thumbnails">
+                </div>
+            </div>
+
+            <div>
+                <h1 id="productName" class="text-3xl font-bold mb-4"></h1>
+                
+                <div class="flex items-center mb-4">
+                    <div class="flex text-yellow-400 text-xl" id="ratingStars"></div>
+                    <span class="ml-2 text-gray-600" id="reviewCount"></span>
+                </div>
+
+                <div class="bg-orange-50 rounded-lg p-6 mb-6">
+                    <div class="text-4xl font-bold text-primary-medium mb-2" id="productPrice"></div>
+                    <div id="stockBadge" class="inline-block"></div>
+                </div>
+
+                <div class="mb-6">
+                    <p id="shortDescription" class="text-gray-700 leading-relaxed"></p>
+                </div>
+
+                <div class="mb-6">
+                    <label class="block text-sm font-semibold mb-2">Quantity:</label>
+                    <div class="flex items-center space-x-4">
+                        <button onclick="decrementQty()" class="w-10 h-10 bg-gray-200 rounded-lg hover:bg-gray-300 flex items-center justify-center">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4"></path>
+                            </svg>
+                        </button>
+                        <input type="number" id="quantity" value="1" min="1" class="w-20 text-center border-2 border-gray-300 rounded-lg py-2 focus:border-primary-medium focus:outline-none">
+                        <button onclick="incrementQty()" class="w-10 h-10 bg-gray-200 rounded-lg hover:bg-gray-300 flex items-center justify-center">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="flex gap-4 mb-6">
+                    <button onclick="addToCartDetail()" class="flex-1 bg-primary-medium text-white px-8 py-4 rounded-full hover:bg-primary-deep transition font-semibold text-lg">
+                        Add to Cart
+                    </button>
+                    <button onclick="buyNow()" class="flex-1 border-2 border-primary-medium text-primary-medium px-8 py-4 rounded-full hover:bg-primary-medium hover:text-white transition font-semibold text-lg">
+                        Buy Now
+                    </button>
+                </div>
+
+                <button class="w-full border-2 border-gray-300 text-gray-700 px-8 py-3 rounded-full hover:border-primary-medium hover:text-primary-medium transition font-semibold flex items-center justify-center">
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                    </svg>
+                    Add to Wishlist
+                </button>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-lg p-8 mb-16">
+            <div class="border-b mb-6">
+                <div class="flex space-x-8">
+                    <button onclick="switchTab('description')" class="tab-btn pb-4 px-2 font-semibold border-b-2 border-primary-medium text-primary-medium" data-tab="description">Description</button>
+                    <button onclick="switchTab('specifications')" class="tab-btn pb-4 px-2 font-semibold border-b-2 border-transparent text-gray-600 hover:text-primary-medium" data-tab="specifications">Specifications</button>
+                    <button onclick="switchTab('reviews')" class="tab-btn pb-4 px-2 font-semibold border-b-2 border-transparent text-gray-600 hover:text-primary-medium" data-tab="reviews">Reviews</button>
+                </div>
+            </div>
+
+            <div id="descriptionTab" class="tab-content">
+                <p id="fullDescription" class="text-gray-700 leading-relaxed"></p>
+            </div>
+
+            <div id="specificationsTab" class="tab-content hidden">
+                <table class="w-full">
+                    <tbody id="specificationsTable" class="divide-y">
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="reviewsTab" class="tab-content hidden">
+                <div class="space-y-6" id="reviewsList">
+                </div>
+            </div>
+        </div>
+
+        <div>
+            <h2 class="text-3xl font-bold mb-8">You May Also Like</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="relatedProducts">
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-gray-900 text-white py-12 mt-16">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-12 h-12 bg-primary-medium rounded-lg flex items-center justify-center text-white font-bold text-xl">BE</div>
+                        <div class="font-bold text-xl">Belanja Elektronik</div>
+                    </div>
+                    <p class="text-gray-400 mb-4">Your trusted partner for quality electronics and accessories.</p>
+                </div>
+                <div>
+                    <h3 class="font-semibold text-lg mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-400 hover:text-primary-medium transition">Home</a></li>
+                        <li><a href="products.html" class="text-gray-400 hover:text-primary-medium transition">Products</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-semibold text-lg mb-4">Categories</h3>
+                    <ul class="space-y-2">
+                        <li><a href="products.html?category=smartphone" class="text-gray-400 hover:text-primary-medium transition">Smartphone</a></li>
+                        <li><a href="products.html?category=laptop" class="text-gray-400 hover:text-primary-medium transition">Laptop</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-semibold text-lg mb-4">Contact</h3>
+                    <p class="text-gray-400">📧 info@belanjaelektronik.com</p>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 text-center text-gray-400 text-sm">
+                © 2025 Belanja Elektronik. | <a href="https://bagasaria93.github.io" class="text-primary-medium">Portfolio by Bagas Aria Sativa</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="data/initial-data.js"></script>
+    <script src="assets/js/storage.js"></script>
+    <script src="assets/js/utils.js"></script>
+    <script src="assets/js/cart.js"></script>
+    <script>
+        let currentProduct = null;
+
+        function getProductIdFromUrl() {
+            const params = new URLSearchParams(window.location.search);
+            return parseInt(params.get('id'));
+        }
+
+        function loadProductDetail() {
+            const productId = getProductIdFromUrl();
+            const products = StorageManager.getProducts();
+            currentProduct = products.find(p => p.id === productId);
+
+            if (!currentProduct) {
+                window.location.href = 'products.html';
+                return;
+            }
+
+            document.getElementById('productName').textContent = currentProduct.name;
+            document.getElementById('productPrice').textContent = formatRupiah(currentProduct.price);
+            document.getElementById('shortDescription').textContent = currentProduct.description.substring(0, 200) + '...';
+            document.getElementById('fullDescription').textContent = currentProduct.description;
+            document.getElementById('breadcrumbCategory').textContent = currentProduct.category;
+            document.getElementById('breadcrumbProduct').textContent = currentProduct.name;
+
+            const stars = '★'.repeat(Math.floor(currentProduct.rating)) + '☆'.repeat(5 - Math.floor(currentProduct.rating));
+            document.getElementById('ratingStars').textContent = stars;
+            document.getElementById('reviewCount').textContent = `(${currentProduct.reviews} reviews)`;
+
+            const stockBadge = currentProduct.stock > 10 
+                ? '<span class="bg-green-500 text-white px-4 py-1 rounded-full text-sm font-semibold">In Stock</span>'
+                : '<span class="bg-red-500 text-white px-4 py-1 rounded-full text-sm font-semibold">Limited Stock</span>';
+            document.getElementById('stockBadge').innerHTML = stockBadge;
+
+            document.getElementById('mainImage').src = currentProduct.image;
+            document.getElementById('mainImage').alt = currentProduct.name;
+
+            const thumbnailsHtml = Array(5).fill(0).map((_, i) => 
+                `<img src="${currentProduct.image}" alt="${currentProduct.name}" class="w-full h-20 object-cover rounded-lg cursor-pointer hover:opacity-75 transition" onclick="changeMainImage('${currentProduct.image}')">`
+            ).join('');
+            document.getElementById('thumbnails').innerHTML = thumbnailsHtml;
+
+            const specs = currentProduct.specifications.split(',').map(spec => spec.trim());
+            const specsHtml = specs.map((spec, i) => 
+                `<tr class="${i % 2 === 0 ? 'bg-gray-50' : ''}">
+                    <td class="py-3 px-4 font-semibold">Spec ${i + 1}</td>
+                    <td class="py-3 px-4">${spec}</td>
+                </tr>`
+            ).join('');
+            document.getElementById('specificationsTable').innerHTML = specsHtml;
+
+            loadReviews();
+            loadRelatedProducts();
+        }
+
+        function changeMainImage(src) {
+            document.getElementById('mainImage').src = src;
+        }
+
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('border-primary-medium', 'text-primary-medium');
+                btn.classList.add('border-transparent', 'text-gray-600');
+            });
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.add('hidden');
+            });
+
+            document.querySelector(`[data-tab="${tabName}"]`).classList.add('border-primary-medium', 'text-primary-medium');
+            document.querySelector(`[data-tab="${tabName}"]`).classList.remove('border-transparent', 'text-gray-600');
+            document.getElementById(`${tabName}Tab`).classList.remove('hidden');
+        }
+
+        function loadReviews() {
+            const reviews = [
+                { name: 'Budi Santoso', rating: 5, date: '2025-01-20', comment: 'Produk sangat bagus, sesuai deskripsi. Pengiriman cepat!' },
+                { name: 'Siti Nurhaliza', rating: 4, date: '2025-01-18', comment: 'Kualitas bagus tapi pengiriman agak lama.' },
+                { name: 'Ahmad Wijaya', rating: 5, date: '2025-01-15', comment: 'Highly recommended! Packing rapi dan aman.' },
+                { name: 'Rina Kusuma', rating: 4, date: '2025-01-12', comment: 'Good quality, harga worth it.' },
+                { name: 'Dedi Gunawan', rating: 5, date: '2025-01-10', comment: 'Puas banget dengan pembelian ini!' }
+            ];
+
+            const reviewsHtml = reviews.map(review => 
+                `<div class="border-b pb-6">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="font-semibold">${review.name}</div>
+                        <div class="text-sm text-gray-500">${review.date}</div>
+                    </div>
+                    <div class="flex text-yellow-400 mb-2">${'★'.repeat(review.rating)}${'☆'.repeat(5 - review.rating)}</div>
+                    <p class="text-gray-700">${review.comment}</p>
+                </div>`
+            ).join('');
+            document.getElementById('reviewsList').innerHTML = reviewsHtml;
+        }
+
+        function loadRelatedProducts() {
+            const products = StorageManager.getProducts();
+            const related = products.filter(p => p.category === currentProduct.category && p.id !== currentProduct.id).slice(0, 4);
+            
+            const html = related.map(product => 
+                `<div class="bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-xl transition group">
+                    <div class="relative overflow-hidden">
+                        <img src="${product.image}" alt="${product.name}" class="w-full h-64 object-cover group-hover:scale-110 transition duration-300">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg mb-2 line-clamp-2">${product.name}</h3>
+                        <div class="text-2xl font-bold text-primary-medium mb-4">${formatRupiah(product.price)}</div>
+                        <a href="product-detail.html?id=${product.id}" class="block text-center bg-primary-medium text-white px-4 py-2 rounded-full hover:bg-primary-deep transition font-semibold">
+                            View Details
+                        </a>
+                    </div>
+                </div>`
+            ).join('');
+            document.getElementById('relatedProducts').innerHTML = html;
+        }
+
+        function incrementQty() {
+            const input = document.getElementById('quantity');
+            input.value = parseInt(input.value) + 1;
+        }
+
+        function decrementQty() {
+            const input = document.getElementById('quantity');
+            if (parseInt(input.value) > 1) {
+                input.value = parseInt(input.value) - 1;
+            }
+        }
+
+        function addToCartDetail() {
+            const qty = parseInt(document.getElementById('quantity').value);
+            CartManager.addItem(currentProduct.id, qty);
+            showNotification('Product added to cart!', 'success');
+        }
+
+        function buyNow() {
+            const qty = parseInt(document.getElementById('quantity').value);
+            CartManager.addItem(currentProduct.id, qty);
+            window.location.href = 'cart.html';
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            StorageManager.initialize();
+            loadProductDetail();
+            updateCartBadge();
+        });
+    </script>
+</body>
+</html>

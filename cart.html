@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - Belanja Elektronik</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/customer.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            deep: '#c2410c',
+                            medium: '#ea580c',
+                            light: '#f97316'
+                        },
+                        slate: {
+                            dark: '#1e293b',
+                            medium: '#475569',
+                            light: '#94a3b8'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        roboto: ['Roboto', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-sans bg-gray-50">
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="bg-primary-deep text-white py-2">
+            <div class="container mx-auto px-4">
+                <div class="flex justify-between items-center text-sm">
+                    <div class="flex items-center space-x-4">
+                        <span>📞 +62 21 5555 8888</span>
+                        <span>📧 info@belanjaelektronik.com</span>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <a href="https://bagasaria93.github.io" class="hover:text-orange-200 transition">← Back to Portfolio</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <a href="index.html" class="flex items-center space-x-3">
+                    <div class="w-12 h-12 bg-primary-medium rounded-lg flex items-center justify-center text-white font-bold text-xl">BE</div>
+                    <div>
+                        <div class="font-bold text-xl text-gray-800">Belanja Elektronik</div>
+                        <div class="text-xs text-gray-500">Your Trusted Electronics Partner</div>
+                    </div>
+                </a>
+                
+                <div class="flex items-center space-x-6">
+                    <a href="cart.html" class="relative">
+                        <svg class="w-8 h-8 text-primary-medium" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                        </svg>
+                        <span id="cartBadge" class="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container mx-auto px-4 py-8">
+        <h1 class="text-3xl font-bold mb-8">Shopping Cart</h1>
+
+        <div id="emptyCart" class="hidden text-center py-16">
+            <div class="text-6xl mb-4">🛒</div>
+            <h2 class="text-2xl font-semibold mb-4 text-gray-800">Your cart is empty</h2>
+            <p class="text-gray-600 mb-8">Add some products to get started!</p>
+            <a href="products.html" class="inline-block bg-primary-medium text-white px-8 py-3 rounded-full hover:bg-primary-deep transition font-semibold">
+                Continue Shopping
+            </a>
+        </div>
+
+        <div id="cartContent" class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div class="lg:col-span-2">
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+                    <div class="p-6">
+                        <h2 class="text-xl font-bold mb-6">Cart Items</h2>
+                        <div id="cartItems" class="space-y-4">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-1">
+                <div class="bg-white rounded-2xl shadow-lg p-6 sticky top-24">
+                    <h2 class="text-xl font-bold mb-6">Order Summary</h2>
+                    
+                    <div class="space-y-4 mb-6">
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Subtotal</span>
+                            <span class="font-semibold" id="subtotal">Rp 0</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Shipping</span>
+                            <span class="font-semibold" id="shipping">Free</span>
+                        </div>
+                        <div class="border-t pt-4">
+                            <div class="flex justify-between items-center">
+                                <span class="text-lg font-bold">Total</span>
+                                <span class="text-2xl font-bold text-primary-medium" id="total">Rp 0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="block text-sm font-semibold mb-2">Coupon Code</label>
+                        <div class="flex gap-2">
+                            <input type="text" id="couponCode" placeholder="Enter coupon" class="flex-1 border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:border-primary-medium">
+                            <button onclick="applyCoupon()" class="bg-gray-200 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-300 transition">
+                                Apply
+                            </button>
+                        </div>
+                    </div>
+
+                    <button onclick="proceedToCheckout()" class="w-full bg-primary-medium text-white px-6 py-4 rounded-full hover:bg-primary-deep transition font-semibold text-lg mb-4">
+                        Proceed to Checkout
+                    </button>
+                    
+                    <a href="products.html" class="block text-center text-primary-medium hover:underline">
+                        Continue Shopping
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-gray-900 text-white py-12 mt-16">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-12 h-12 bg-primary-medium rounded-lg flex items-center justify-center text-white font-bold text-xl">BE</div>
+                        <div class="font-bold text-xl">Belanja Elektronik</div>
+                    </div>
+                    <p class="text-gray-400 mb-4">Your trusted partner for quality electronics and accessories.</p>
+                </div>
+                <div>
+                    <h3 class="font-semibold text-lg mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-400 hover:text-primary-medium transition">Home</a></li>
+                        <li><a href="products.html" class="text-gray-400 hover:text-primary-medium transition">Products</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-semibold text-lg mb-4">Categories</h3>
+                    <ul class="space-y-2">
+                        <li><a href="products.html?category=smartphone" class="text-gray-400 hover:text-primary-medium transition">Smartphone</a></li>
+                        <li><a href="products.html?category=laptop" class="text-gray-400 hover:text-primary-medium transition">Laptop</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-semibold text-lg mb-4">Contact</h3>
+                    <p class="text-gray-400">📧 info@belanjaelektronik.com</p>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 text-center text-gray-400 text-sm">
+                © 2025 Belanja Elektronik. | <a href="https://bagasaria93.github.io" class="text-primary-medium">Portfolio by Bagas Aria Sativa</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="data/initial-data.js"></script>
+    <script src="assets/js/storage.js"></script>
+    <script src="assets/js/utils.js"></script>
+    <script src="assets/js/cart.js"></script>
+    <script>
+        function renderCartItems() {
+            const cart = CartManager.getCart();
+            const products = StorageManager.getProducts();
+            
+            if (cart.length === 0) {
+                document.getElementById('emptyCart').classList.remove('hidden');
+                document.getElementById('cartContent').classList.add('hidden');
+                return;
+            }
+
+            document.getElementById('emptyCart').classList.add('hidden');
+            document.getElementById('cartContent').classList.remove('hidden');
+
+            const cartItemsHtml = cart.map(item => {
+                const product = products.find(p => p.id === item.productId);
+                if (!product) return '';
+                
+                return `
+                    <div class="flex gap-4 p-4 border-b last:border-b-0">
+                        <img src="${product.image}" alt="${product.name}" class="w-24 h-24 object-cover rounded-lg">
+                        <div class="flex-1">
+                            <h3 class="font-semibold text-lg mb-1">${product.name}</h3>
+                            <p class="text-gray-600 mb-2">${formatRupiah(product.price)}</p>
+                            <div class="flex items-center gap-2">
+                                <button onclick="updateQuantity(${item.productId}, ${item.quantity - 1})" class="w-8 h-8 bg-gray-200 rounded hover:bg-gray-300 flex items-center justify-center">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4"></path>
+                                    </svg>
+                                </button>
+                                <span class="w-12 text-center font-semibold">${item.quantity}</span>
+                                <button onclick="updateQuantity(${item.productId}, ${item.quantity + 1})" class="w-8 h-8 bg-gray-200 rounded hover:bg-gray-300 flex items-center justify-center">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-lg font-bold text-primary-medium mb-2">
+                                ${formatRupiah(product.price * item.quantity)}
+                            </div>
+                            <button onclick="removeFromCart(${item.productId})" class="text-red-500 hover:text-red-700">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('cartItems').innerHTML = cartItemsHtml;
+            updateSummary();
+        }
+
+        function updateQuantity(productId, newQuantity) {
+            if (newQuantity < 1) {
+                removeFromCart(productId);
+                return;
+            }
+            CartManager.updateQuantity(productId, newQuantity);
+            renderCartItems();
+            updateCartBadge();
+        }
+
+        function removeFromCart(productId) {
+            if (confirm('Remove this item from cart?')) {
+                CartManager.removeItem(productId);
+                renderCartItems();
+                updateCartBadge();
+                showNotification('Item removed from cart', 'success');
+            }
+        }
+
+        function updateSummary() {
+            const summary = CartManager.getCartSummary();
+            document.getElementById('subtotal').textContent = formatRupiah(summary.subtotal);
+            document.getElementById('shipping').textContent = summary.shipping === 0 ? 'Free' : formatRupiah(summary.shipping);
+            document.getElementById('total').textContent = formatRupiah(summary.total);
+        }
+
+        function applyCoupon() {
+            const code = document.getElementById('couponCode').value.trim();
+            if (code) {
+                showNotification('Coupon feature is not available in this demo', 'info');
+            }
+        }
+
+        function proceedToCheckout() {
+            const cart = CartManager.getCart();
+            if (cart.length === 0) {
+                showNotification('Your cart is empty', 'error');
+                return;
+            }
+            window.location.href = 'checkout.html';
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            StorageManager.initialize();
+            renderCartItems();
+            updateCartBadge();
+        });
+    </script>
+</body>
+</html>
